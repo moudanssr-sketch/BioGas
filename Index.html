@@ -1,0 +1,161 @@
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biogas Energy</title>
+
+  <!-- 🧭 Better Typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- 🎥 Hero Section -->
+<header class="hero">
+  <video autoplay muted loop class="bg-video">
+    <source src="biogas.mp4" type="video/mp4">
+  </video>
+
+  <!-- 🌫️ Dark cinematic overlay -->
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <h1>Biogas Energy</h1>
+    <p>Clean • Renewable • Sustainable Future</p>
+  </div>
+</header>
+
+<!-- Floating Navigation -->
+<nav class="floating-nav">
+  <a href="#about" class="nav-card">About</a>
+  <a href="#process" class="nav-card">Process</a>
+  <a href="#uses" class="nav-card">Uses</a>
+  <a href="#benefits" class="nav-card">Benefits</a>
+  <a href="#stats" class="nav-card">Stats</a>
+  <a href="#gallery" class="nav-card">Images</a>
+</nav>
+
+<main class="container">
+
+  <section id="about" class="section fade">
+    <h2>What is Biogas?</h2>
+    <p>Biogas is a renewable energy source produced from organic waste through anaerobic digestion.</p>
+  </section>
+
+  <section id="process" class="section fade">
+    <h2>How It Works</h2>
+    <div class="card">
+      <ol>
+        <li>Collect organic waste</li>
+        <li>Put it in a digester</li>
+        <li>Bacteria break it down</li>
+        <li>Methane gas is produced</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="uses" class="section fade">
+    <h2>Uses</h2>
+    <div class="card">
+      <ul>
+        <li>Cooking</li>
+        <li>Electricity</li>
+        <li>Heating</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="benefits" class="section fade">
+    <h2>Benefits</h2>
+    <div class="card">
+      <ul>
+        <li>Eco-friendly</li>
+        <li>Reduces waste</li>
+        <li>Renewable energy</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="stats" class="section fade">
+    <h2>Energy Impact</h2>
+    <div class="stats">
+      <div class="stat-box">
+        <h3>1200+</h3>
+        <p>kWh Energy Produced</p>
+      </div>
+      <div class="stat-box">
+        <h3>500kg</h3>
+        <p>CO₂ Reduced</p>
+      </div>
+      <div class="stat-box">
+        <h3>300+</h3>
+        <p>Homes Powered</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section fade">
+    <h2>Biogas Diagrams</h2>
+    <div class="gallery">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/biogas1.jpg" alt="Biogas">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/biogas2.jpg" alt="Digester">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/biogas3.jpg" alt="Energy Flow">
+    </div>
+  </section>
+
+  <!-- 🧪 3D Biogas Diagram Section -->
+  <section id="diagram3d" class="section fade">
+    <h2>3D Biogas System</h2>
+    <p>Interactive 3D visualization of a biogas digester system.</p>
+
+    <div class="diagram-3d">
+      <!-- Example embed (you can replace with real model later) -->
+      <iframe src="https://sketchfab.com/3d-models/biogasplant3dmodel-35342968fae84afc80eb84818eb32202" 
+              frameborder="0" 
+              allowfullscreen 
+              mozallowfullscreen="true" 
+              webkitallowfullscreen="true">
+      </iframe>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 Biogas Project</p>
+</footer>
+
+<script>
+const links = document.querySelectorAll('.nav-card');
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 120;
+    if (scrollY >= top) current = section.id;
+  });
+
+  links.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('show');
+  });
+});
+
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
+
